@@ -27,7 +27,12 @@ class RegisterController extends Controller
      */
     public function register(RegisterRequest $request) 
     {
-        $user = User::create($request->validated());
+        $user = User::create([
+            'name' => $request->validated('name'),
+            'email' => $request->validated('email'),
+            'username' => $request->validated('username'),
+            'password' => $request->validated('password'),
+        ]);
 
         auth()->login($user);
 
