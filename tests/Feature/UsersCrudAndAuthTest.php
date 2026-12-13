@@ -18,7 +18,10 @@ class UsersCrudAndAuthTest extends TestCase
 
     public function test_authenticated_user_can_view_users_index_and_search()
     {
-        $user = User::factory()->create(['name' => 'Target Member']);
+        $user = User::factory()->create([
+            'name' => 'Target Member',
+            'username' => 'target_member',
+        ]);
 
         $response = $this->actingAs($user)->get('/users?q=Target');
         $response->assertStatus(200);
@@ -27,7 +30,10 @@ class UsersCrudAndAuthTest extends TestCase
 
     public function test_user_cannot_delete_own_account()
     {
-        $user = User::factory()->create(['is_admin' => true]);
+        $user = User::factory()->create([
+            'username' => 'admin_user',
+            'is_admin' => true,
+        ]);
 
         $response = $this->actingAs($user)->delete("/users/{$user->id}/delete");
         $response->assertRedirect(route('users.index'));
