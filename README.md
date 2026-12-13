@@ -13,10 +13,11 @@
 | `php artisan route:list` | 1716.8212 ms | 818.0497 ms |
 | Git Status & Remote | Local baseline + unpushed changes | Pushed to `origin/master` |
 
-## Key Fixes Implemented
-
-1. **Delete Protection (`UsersController@destroy`):** Prevented self-deletion and deletion of the last administrator account.
-2. **Idempotent Database Indexes Migration:** Added safe index checks for `users` (`created_at`, `is_admin`) to avoid duplicate-key errors.
-3. **Search & Pagination (`UsersController@index`):** Added parameterized search filtering (`q`), explicit column selection, and pagination with query string preservation.
-4. **Password Mutator Guard (`User@setPasswordAttribute`):** Prevented re-hashing already hashed password values.
-5. **Auth Fallback & Feature Tests (`Authenticate.php`, `UsersCrudAndAuthTest.php`):** Added fallback to `login.show` when `login` is not defined and added feature tests covering guest redirection, search, and self-delete protection.
+## Documentation (`/docs`)
+- [Security Report](docs/SECURITY_REPORT.md)
+- [Performance Report](docs/PERFORMANCE_REPORT.md)
+- [Database Report](docs/DATABASE_REPORT.md)
+- [Code Review Report](docs/CODE_REVIEW_REPORT.md)
+- [Testing Report](docs/TESTING_REPORT.md)
+- [Improvements Summary](docs/IMPROVEMENTS.md)
+- [AI Usage Log](AI-Usage.md)
